@@ -202,11 +202,13 @@ body{position:fixed;inset:0;width:100%;height:100dvh;font-family:"Helvetica Neue
 .vbar{position:fixed;top:0;left:0;right:0;z-index:80;background:#000;border-bottom:1px solid #1e1e1e;
  padding:env(safe-area-inset-top,0px) 12px 0 14px;height:calc(44px + env(safe-area-inset-top,0px));
  display:flex;align-items:center;gap:8px}
-.vbar .vn{font-size:10px;letter-spacing:.16em;color:#8a8a8a;flex:1;min-width:0;white-space:nowrap;
- overflow:hidden;text-overflow:ellipsis}
-.vbar button{font:inherit;font-size:10px;letter-spacing:.12em;padding:9px 11px;min-height:31px;border-radius:2px;
- border:1px solid #2a2a2a;background:transparent;color:#8a8a8a;white-space:nowrap}
-.vbar button.on{background:#fff;color:#000;border-color:#fff}
+.vbar .vn{font:inherit;font-size:10px;letter-spacing:.16em;color:#8a8a8a;flex:1;min-width:0;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;background:transparent;
+ border:0;padding:0 0 0 0;height:31px;display:flex;align-items:center}
+.vbar .vn .cv{color:#4d4d4d;margin-left:5px;font-size:9px}
+.vbar button:not(.vn){font:inherit;font-size:10px;letter-spacing:.12em;padding:9px 11px;min-height:31px;
+ border-radius:2px;border:1px solid #2a2a2a;background:transparent;color:#8a8a8a;white-space:nowrap}
+.vbar button.on:not(.vn){background:#fff;color:#000;border-color:#fff}
 .vbar .vc{height:31px;min-width:34px;display:flex;align-items:center;justify-content:center;border:1px solid #2a2a2a;
  border-radius:2px;color:#8a8a8a;font-size:10px;letter-spacing:.12em;padding:0 8px}
 .vbar .vc.done{background:#fff;color:#000;border-color:#fff}
@@ -216,14 +218,16 @@ body{position:fixed;inset:0;width:100%;height:100dvh;font-family:"Helvetica Neue
  border-bottom:1px solid #1e1e1e;padding:10px 14px 12px;display:none}
 .vnote.open{display:block}
 .vnote .vh{font-size:9px;letter-spacing:.16em;color:#4d4d4d;margin-bottom:7px}
-.vnote textarea{width:100%;min-height:62px;background:#0c0c0c;border:1px solid #242424;color:#fff;font:inherit;
- font-size:16px;line-height:1.4;padding:9px 11px;border-radius:3px;resize:none;outline:none}
+.vnote input{width:100%;height:40px;background:#0c0c0c;border:1px solid #242424;color:#fff;font:inherit;
+ font-size:16px;line-height:1.2;padding:0 11px;border-radius:3px;resize:none;outline:none;
+ -webkit-appearance:none;appearance:none}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));
  background:#fff;color:#000;font-size:11px;letter-spacing:.08em;padding:10px 15px;border-radius:2px;z-index:95;
  opacity:0;pointer-events:none;transition:opacity 160ms}
 .toast.on{opacity:1}
 .vmodal{position:fixed;inset:0;background:#000;z-index:99;display:none;flex-direction:column;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px))}
 .vmodal.open{display:flex}
+.vmodal-in{flex:1;display:flex;flex-direction:column;min-height:0}
 .vmodal .vh{font-size:9px;letter-spacing:.16em;color:#6f6f6f;margin-bottom:10px}
 .vmodal textarea{flex:1;width:100%;background:#0c0c0c;border:1px solid #242424;color:#fff;font:inherit;font-size:13px;
  line-height:1.5;padding:12px;border-radius:3px;resize:none;outline:none}
@@ -231,11 +235,11 @@ body{position:fixed;inset:0;width:100%;height:100dvh;font-family:"Helvetica Neue
  border:1px solid #2a2a2a;background:#fff;color:#000}
 </style></head>
 <body data-mode="dark">
-<div class="vbar"><span class="vn" id="vname">sign in</span>
+<div class="vbar"><button class="vn" id="vname">sign in <span class="cv">▾</span></button>
 <button id="vkeep">keep it</button><button id="vchange">change it</button>
 <button class="vc" id="vcopy">copy all</button></div>
 <div class="vnote" id="vnote"><div class="vh">what is wrong with it</div>
-<textarea id="vtext" placeholder="type here"></textarea></div>
+<input id="vtext" type="text" placeholder="type here" autocomplete="off" autocapitalize="sentences"></div>
 <div class="toast" id="toast">copied</div>
 <div class="vmodal" id="vmodal"><div class="vmodal-in">
 <div class="vh">select all, then copy</div>
@@ -246,7 +250,7 @@ body{position:fixed;inset:0;width:100%;height:100dvh;font-family:"Helvetica Neue
 <header><h1>screens</h1><span class="grow"></span><div class="disc" data-back="1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter" ><path d="M5 5l10 10M15 5L5 15"/></svg></div></header>
 <div class="list" style="overflow:auto"><div class="srow" style="grid-template-columns:19px 1fr auto;cursor:pointer" data-theme="1"><span class="i"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter" ><circle cx="10" cy="10" r="6.25"/><path d="M10 3.75v12.5" /><path d="M10 3.75a6.25 6.25 0 010 12.5z" fill="currentColor" stroke="none"/></svg></span><span>light / dark</span><span class="val">switch</span></div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="signin">sign in</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="signup">create account</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="forgot">forgot password</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="splash">splash</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="welcome">first run · welcome</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="theme">first run · light or dark</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="tutorial">first run · how it works</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="chatlist">chat list</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="thread">chat thread</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="search">search</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="attach">attachment sheet</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="group">group thread</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="calls">calls</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="callscreen">call screen</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="feed">feed</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="viewer">video viewer</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="stories">stories</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="friends">friends</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="groupinfo">group info</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="profile">profile</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="edit">edit profile</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="code">recovery code</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="settings">settings</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="sounds">sounds</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="owner">owner panel</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="update">update splash</div><div class="srow" style="grid-template-columns:1fr;cursor:pointer" data-go="states">empty and offline</div></div></section></div>
 </div>
-<div class="chip" onclick="go('menu','fwd')"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter" ><path d="M4 10h.01M10 10h.01M16 10h.01" stroke-width="2"/></svg></div>
+
 <script>
 const LABELS = {"splash": "splash", "welcome": "first run \u00b7 welcome", "theme": "first run \u00b7 light or dark", "tutorial": "first run \u00b7 how it works", "signin": "sign in", "signup": "create account", "forgot": "forgot password", "chatlist": "chat list", "thread": "chat thread", "search": "search", "attach": "attachment sheet", "group": "group thread", "groupinfo": "group info", "calls": "calls", "callscreen": "call screen", "feed": "feed", "viewer": "video viewer", "stories": "stories", "friends": "friends", "profile": "profile", "edit": "edit profile", "code": "recovery code", "settings": "settings", "sounds": "sounds", "owner": "owner panel", "update": "update splash", "states": "empty and offline"};
 const ORDER = ["signin", "signup", "forgot", "splash", "welcome", "theme", "tutorial", "chatlist", "thread", "search", "attach", "group", "calls", "callscreen", "feed", "viewer", "stories", "friends", "groupinfo", "profile", "edit", "code", "settings", "sounds", "owner", "update", "states"];
@@ -361,6 +365,7 @@ document.getElementById('vcopy').addEventListener('click', function(){
   } else { fallback(); }
   window._manualCopy = manual;
 });
+document.getElementById('vname').addEventListener('click', function(){ go('menu','fwd'); });
 document.getElementById('vmodalclose').addEventListener('click', function(){
   document.getElementById('vmodal').classList.remove('open');
 });
