@@ -224,6 +224,10 @@ body{position:fixed;inset:0;width:100%;height:100dvh;font-family:"Helvetica Neue
 .vnote input{width:100%;height:40px;background:#0c0c0c;border:1px solid #242424;color:#fff;font:inherit;
  font-size:16px;line-height:1.2;padding:0 11px;border-radius:3px;resize:none;outline:none;
  -webkit-appearance:none;appearance:none}
+.vtip{position:fixed;left:0;right:0;top:calc(44px + env(safe-area-inset-top,0px));z-index:78;background:#000;
+ border-bottom:1px solid #1e1e1e;color:#6f6f6f;font-size:9px;letter-spacing:.14em;padding:9px 14px;
+ display:none}
+.vtip.on{display:block}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));
  background:#fff;color:#000;font-size:11px;letter-spacing:.08em;padding:10px 15px;border-radius:2px;z-index:95;
  opacity:0;pointer-events:none;transition:opacity 160ms}
@@ -241,6 +245,7 @@ body{position:fixed;inset:0;width:100%;height:100dvh;font-family:"Helvetica Neue
 <div class="vbar"><button class="vn" id="vname">sign in <span class="cv">▾</span></button>
 <button id="vkeep">keep it</button><button id="vchange">change it</button>
 <button class="vc" id="vcopy">copy all</button></div>
+<div class="vtip" id="vtip">tap the screen name to open all 27 screens</div>
 <div class="vnote" id="vnote"><div class="vh">what is wrong with it</div>
 <input id="vtext" type="text" placeholder="type here" autocomplete="off" autocapitalize="sentences"></div>
 <div class="toast" id="toast">copied</div>
@@ -347,7 +352,7 @@ document.getElementById('vcopy').addEventListener('click', function(){
   function done(ok){
     btn.textContent = ok ? 'copied' : 'copy failed';
     btn.classList.toggle('done', ok);
-    toast(ok ? 'copied · paste it to him' : 'copy failed · long press to select');
+    toast(ok ? 'copied · paste it in the chat' : 'copy failed · long press to select');
     setTimeout(function(){ btn.textContent='copy all'; btn.classList.remove('done'); }, 2400);
   }
   function fallback(){
@@ -371,6 +376,13 @@ document.getElementById('vcopy').addEventListener('click', function(){
   window._manualCopy = manual;
 });
 document.getElementById('vname').addEventListener('click', function(){ go('menu','fwd'); });
+(function(){
+  let seen=false; try{ seen=localStorage.getItem('hush-tip')==='1'; }catch(e){}
+  if(seen) return;
+  const t=document.getElementById('vtip'); t.classList.add('on');
+  try{ localStorage.setItem('hush-tip','1'); }catch(e){}
+  setTimeout(function(){ t.classList.remove('on'); }, 6000);
+})();
 document.getElementById('vmodalclose').addEventListener('click', function(){
   document.getElementById('vmodal').classList.remove('open');
 });
